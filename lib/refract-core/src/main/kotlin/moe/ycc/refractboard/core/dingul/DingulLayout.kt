@@ -35,6 +35,7 @@ package moe.ycc.refractboard.core.dingul
  */
 object DingulLayout {
     const val LAYOUT_ID = "korean_dingul"
+    const val LAYOUT_NAME = "굴절"
 
     private val flickTable: Map<Char, Map<FlickDirection, Char>> = mapOf(
         // Row 1: Consonants with tense (↑/↓) and aspirated (←/→) flicks

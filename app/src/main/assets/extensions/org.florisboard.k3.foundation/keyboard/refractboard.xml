@@ -1,0 +1,371 @@
+<keyboard3 xmlns="https://schemas.unicode.org/cldr/45/keyboard3" conformsTo="45" locale="ko-KR">
+    <info author="RefractBoard" name="RefractBoard (굴절 / refr)" layout="굴절" indicator="한" />
+
+    <displays>
+        <display keyId="to-kr" display="한글" />
+        <display keyId="to-refr" display="EN" />
+        <display keyId="to-refr-shift" display="@fl:icon/shift" />
+        <display keyId="to-refr-base" display="@fl:icon/shift" />
+    </displays>
+
+    <keys>
+        <import base="cldr" path="45/keys-Zyyy-punctuation.xml" />
+
+        <!-- Layer switchers -->
+        <key id="to-kr" layerId="base" width="1.5" />
+        <key id="to-refr" layerId="refr" width="1.5" />
+        <key id="to-refr-shift" layerId="refr-shift" width="1.2" />
+        <key id="to-refr-base" layerId="refr" width="1.2" />
+
+        <!-- Functional keys -->
+        <key id="bksp" output="@k3:action/backspace" width="1.4" />
+        <key id="enter" output="@k3:action/enter" width="1.6" />
+
+        <!-- ==================== KR: 굴절 (Dingul) Keys ==================== -->
+        <!-- Row 1 consonants (base + flick targets) -->
+        <key id="kr-b" output="ㅂ" flickId="flick-kr-b" />
+        <key id="kr-bb" output="ㅃ" />
+        <key id="kr-p" output="ㅍ" />
+
+        <key id="kr-j" output="ㅈ" flickId="flick-kr-j" />
+        <key id="kr-jj" output="ㅉ" />
+        <key id="kr-ch" output="ㅊ" />
+
+        <key id="kr-d" output="ㄷ" flickId="flick-kr-d" />
+        <key id="kr-dd" output="ㄸ" />
+        <key id="kr-t" output="ㅌ" />
+
+        <key id="kr-g" output="ㄱ" flickId="flick-kr-g" />
+        <key id="kr-gg" output="ㄲ" />
+        <key id="kr-k" output="ㅋ" />
+
+        <key id="kr-s" output="ㅅ" flickId="flick-kr-s" />
+        <key id="kr-ss" output="ㅆ" />
+
+        <!-- Row 2 consonants -->
+        <key id="kr-m" output="ㅁ" />
+        <key id="kr-n" output="ㄴ" />
+        <key id="kr-ng" output="ㅇ" flickId="flick-kr-ng" />
+        <key id="kr-r" output="ㄹ" />
+        <key id="kr-h" output="ㅎ" />
+
+        <!-- Row 3 vowels (base + flick targets) -->
+        <key id="kr-o" output="ㅗ" flickId="flick-kr-o" />
+        <key id="kr-yo" output="ㅛ" />
+        <key id="kr-wa" output="ㅘ" />
+        <key id="kr-oe" output="ㅚ" />
+        <key id="kr-wae" output="ㅙ" />
+
+        <key id="kr-eo" output="ㅓ" flickId="flick-kr-eo" />
+        <key id="kr-yeo" output="ㅕ" />
+        <key id="kr-e" output="ㅔ" />
+        <key id="kr-ye" output="ㅖ" />
+
+        <key id="kr-a" output="ㅏ" flickId="flick-kr-a" />
+        <key id="kr-ya" output="ㅑ" />
+        <key id="kr-ae" output="ㅐ" />
+        <key id="kr-yae" output="ㅒ" />
+
+        <key id="kr-u" output="ㅜ" flickId="flick-kr-u" />
+        <key id="kr-yu" output="ㅠ" />
+        <key id="kr-wo" output="ㅝ" />
+        <key id="kr-wi" output="ㅟ" />
+        <key id="kr-we" output="ㅞ" />
+
+        <key id="kr-eu" output="ㅡ" flickId="flick-kr-eu" />
+        <key id="kr-ui" output="ㅢ" />
+        <key id="kr-i" output="ㅣ" />
+
+        <!-- ==================== EN: refr (3x4 WERTY) Keys ==================== -->
+        <!-- Digits & Symbols -->
+        <key id="en-1" output="1" />
+        <key id="en-2" output="2" />
+        <key id="en-3" output="3" />
+        <key id="en-4" output="4" />
+        <key id="en-5" output="5" />
+        <key id="en-6" output="6" />
+        <key id="en-7" output="7" />
+        <key id="en-8" output="8" />
+        <key id="en-9" output="9" />
+        <key id="en-0" output="0" />
+
+        <key id="en-tilde" output="~" />
+        <key id="en-caret" output="^" flickId="flick-en-caret" />
+        <key id="en-bslash" output="\" />
+
+        <key id="en-lt" output="&lt;" />
+        <key id="en-percent" output="%" flickId="flick-en-percent" />
+        <key id="en-gt" output="&gt;" />
+
+        <key id="en-under" output="_" />
+        <key id="en-hyphen" output="-" flickId="flick-en-hyphen" />
+        <key id="en-eq" output="=" />
+
+        <key id="en-lbrace" output="{" />
+        <key id="en-rbrace" output="}" />
+        <key id="en-hash" output="#" />
+
+        <!-- Lowercase letters -->
+        <key id="en-w" output="w" />
+        <key id="en-e" output="e" flickId="flick-en-e" />
+        <key id="en-r" output="r" />
+
+        <key id="en-y" output="y" />
+        <key id="en-t" output="t" flickId="flick-en-t" />
+        <key id="en-u" output="u" />
+
+        <key id="en-i" output="i" />
+        <key id="en-o" output="o" flickId="flick-en-o" />
+        <key id="en-p" output="p" />
+
+        <key id="en-a" output="a" />
+        <key id="en-s" output="s" flickId="flick-en-s" />
+        <key id="en-d" output="d" />
+
+        <key id="en-f" output="f" />
+        <key id="en-g" output="g" flickId="flick-en-g" />
+        <key id="en-h" output="h" />
+
+        <key id="en-j" output="j" />
+        <key id="en-k" output="k" flickId="flick-en-k" />
+        <key id="en-l" output="l" />
+
+        <key id="en-q" output="q" />
+        <key id="en-z" output="z" flickId="flick-en-z" />
+        <key id="en-x" output="x" />
+
+        <key id="en-v" output="v" />
+        <key id="en-c" output="c" flickId="flick-en-c" />
+        <key id="en-b" output="b" />
+
+        <key id="en-n" output="n" flickId="flick-en-n" />
+        <key id="en-m" output="m" />
+
+        <!-- Uppercase letters -->
+        <key id="en-W" output="W" />
+        <key id="en-E" output="E" flickId="flick-en-E" />
+        <key id="en-R" output="R" />
+
+        <key id="en-Y" output="Y" />
+        <key id="en-T" output="T" flickId="flick-en-T" />
+        <key id="en-U" output="U" />
+
+        <key id="en-I" output="I" />
+        <key id="en-O" output="O" flickId="flick-en-O" />
+        <key id="en-P" output="P" />
+
+        <key id="en-A" output="A" />
+        <key id="en-S" output="S" flickId="flick-en-S" />
+        <key id="en-D" output="D" />
+
+        <key id="en-F" output="F" />
+        <key id="en-G" output="G" flickId="flick-en-G" />
+        <key id="en-H" output="H" />
+
+        <key id="en-J" output="J" />
+        <key id="en-K" output="K" flickId="flick-en-K" />
+        <key id="en-L" output="L" />
+
+        <key id="en-Q" output="Q" />
+        <key id="en-Z" output="Z" flickId="flick-en-Z" />
+        <key id="en-X" output="X" />
+
+        <key id="en-V" output="V" />
+        <key id="en-C" output="C" flickId="flick-en-C" />
+        <key id="en-B" output="B" />
+
+        <key id="en-N" output="N" flickId="flick-en-N" />
+        <key id="en-M" output="M" />
+    </keys>
+
+    <flicks>
+        <!-- KR 굴절 flicks -->
+        <flick id="flick-kr-b">
+            <flickSegment directions="n s" keyId="kr-bb" />
+            <flickSegment directions="w e" keyId="kr-p" />
+        </flick>
+        <flick id="flick-kr-j">
+            <flickSegment directions="n s" keyId="kr-jj" />
+            <flickSegment directions="w e" keyId="kr-ch" />
+        </flick>
+        <flick id="flick-kr-d">
+            <flickSegment directions="n s" keyId="kr-dd" />
+            <flickSegment directions="w e" keyId="kr-t" />
+        </flick>
+        <flick id="flick-kr-g">
+            <flickSegment directions="n s" keyId="kr-gg" />
+            <flickSegment directions="w e" keyId="kr-k" />
+        </flick>
+        <flick id="flick-kr-s">
+            <flickSegment directions="n s" keyId="kr-ss" />
+        </flick>
+        <flick id="flick-kr-ng">
+            <flickSegment directions="n" keyId="kr-h" />
+        </flick>
+        <flick id="flick-kr-o">
+            <flickSegment directions="n" keyId="kr-yo" />
+            <flickSegment directions="e" keyId="kr-wa" />
+            <flickSegment directions="s" keyId="kr-oe" />
+            <flickSegment directions="ne" keyId="kr-wae" />
+        </flick>
+        <flick id="flick-kr-eo">
+            <flickSegment directions="w" keyId="kr-yeo" />
+            <flickSegment directions="e" keyId="kr-e" />
+            <flickSegment directions="n" keyId="kr-ye" />
+        </flick>
+        <flick id="flick-kr-a">
+            <flickSegment directions="e" keyId="kr-ya" />
+            <flickSegment directions="w" keyId="kr-ae" />
+            <flickSegment directions="n" keyId="kr-yae" />
+        </flick>
+        <flick id="flick-kr-u">
+            <flickSegment directions="s" keyId="kr-yu" />
+            <flickSegment directions="w" keyId="kr-wo" />
+            <flickSegment directions="n" keyId="kr-wi" />
+            <flickSegment directions="sw" keyId="kr-we" />
+        </flick>
+        <flick id="flick-kr-eu">
+            <flickSegment directions="e" keyId="kr-ui" />
+            <flickSegment directions="s" keyId="kr-i" />
+        </flick>
+
+        <!-- EN refr flicks (w=LEFT, e=RIGHT, s=DOWN) -->
+        <flick id="flick-en-caret">
+            <flickSegment directions="w" keyId="en-tilde" />
+            <flickSegment directions="e" keyId="en-bslash" />
+            <flickSegment directions="s" keyId="en-1" />
+        </flick>
+        <flick id="flick-en-percent">
+            <flickSegment directions="w" keyId="en-lt" />
+            <flickSegment directions="e" keyId="en-gt" />
+            <flickSegment directions="s" keyId="en-2" />
+        </flick>
+        <flick id="flick-en-hyphen">
+            <flickSegment directions="w" keyId="en-under" />
+            <flickSegment directions="e" keyId="en-eq" />
+            <flickSegment directions="s" keyId="en-3" />
+        </flick>
+        <flick id="flick-en-e">
+            <flickSegment directions="w" keyId="en-w" />
+            <flickSegment directions="e" keyId="en-r" />
+            <flickSegment directions="s" keyId="en-4" />
+        </flick>
+        <flick id="flick-en-t">
+            <flickSegment directions="w" keyId="en-y" />
+            <flickSegment directions="e" keyId="en-u" />
+            <flickSegment directions="s" keyId="en-5" />
+        </flick>
+        <flick id="flick-en-o">
+            <flickSegment directions="w" keyId="en-i" />
+            <flickSegment directions="e" keyId="en-p" />
+            <flickSegment directions="s" keyId="en-6" />
+        </flick>
+        <flick id="flick-en-s">
+            <flickSegment directions="w" keyId="en-a" />
+            <flickSegment directions="e" keyId="en-d" />
+            <flickSegment directions="s" keyId="en-7" />
+        </flick>
+        <flick id="flick-en-g">
+            <flickSegment directions="w" keyId="en-f" />
+            <flickSegment directions="e" keyId="en-h" />
+            <flickSegment directions="s" keyId="en-8" />
+        </flick>
+        <flick id="flick-en-k">
+            <flickSegment directions="w" keyId="en-j" />
+            <flickSegment directions="e" keyId="en-l" />
+            <flickSegment directions="s" keyId="en-9" />
+        </flick>
+        <flick id="flick-en-z">
+            <flickSegment directions="w" keyId="en-q" />
+            <flickSegment directions="e" keyId="en-x" />
+            <flickSegment directions="s" keyId="en-lbrace" />
+        </flick>
+        <flick id="flick-en-c">
+            <flickSegment directions="w" keyId="en-v" />
+            <flickSegment directions="e" keyId="en-b" />
+            <flickSegment directions="s" keyId="en-0" />
+        </flick>
+        <flick id="flick-en-n">
+            <flickSegment directions="w" keyId="en-hash" />
+            <flickSegment directions="e" keyId="en-m" />
+            <flickSegment directions="s" keyId="en-rbrace" />
+        </flick>
+
+        <!-- EN refr-shift flicks -->
+        <flick id="flick-en-E">
+            <flickSegment directions="w" keyId="en-W" />
+            <flickSegment directions="e" keyId="en-R" />
+            <flickSegment directions="s" keyId="en-4" />
+        </flick>
+        <flick id="flick-en-T">
+            <flickSegment directions="w" keyId="en-Y" />
+            <flickSegment directions="e" keyId="en-U" />
+            <flickSegment directions="s" keyId="en-5" />
+        </flick>
+        <flick id="flick-en-O">
+            <flickSegment directions="w" keyId="en-I" />
+            <flickSegment directions="e" keyId="en-P" />
+            <flickSegment directions="s" keyId="en-6" />
+        </flick>
+        <flick id="flick-en-S">
+            <flickSegment directions="w" keyId="en-A" />
+            <flickSegment directions="e" keyId="en-D" />
+            <flickSegment directions="s" keyId="en-7" />
+        </flick>
+        <flick id="flick-en-G">
+            <flickSegment directions="w" keyId="en-F" />
+            <flickSegment directions="e" keyId="en-H" />
+            <flickSegment directions="s" keyId="en-8" />
+        </flick>
+        <flick id="flick-en-K">
+            <flickSegment directions="w" keyId="en-J" />
+            <flickSegment directions="e" keyId="en-L" />
+            <flickSegment directions="s" keyId="en-9" />
+        </flick>
+        <flick id="flick-en-Z">
+            <flickSegment directions="w" keyId="en-Q" />
+            <flickSegment directions="e" keyId="en-X" />
+            <flickSegment directions="s" keyId="en-lbrace" />
+        </flick>
+        <flick id="flick-en-C">
+            <flickSegment directions="w" keyId="en-V" />
+            <flickSegment directions="e" keyId="en-B" />
+            <flickSegment directions="s" keyId="en-0" />
+        </flick>
+        <flick id="flick-en-N">
+            <flickSegment directions="w" keyId="en-hash" />
+            <flickSegment directions="e" keyId="en-M" />
+            <flickSegment directions="s" keyId="en-rbrace" />
+        </flick>
+    </flicks>
+
+    <layers formId="touch" minDeviceWidth="1">
+        <import path="flex://org.florisboard.k3.foundation/layers-touch.xml" />
+
+        <!-- KR: 굴절 -->
+        <layer id="base">
+            <row keys="kr-b kr-j kr-d kr-g kr-s" />
+            <row keys="kr-m kr-n kr-ng kr-r kr-h" />
+            <row keys="kr-o kr-eo kr-a kr-u kr-eu bksp" />
+            <row keys="to-refr kr-i space period enter" />
+        </layer>
+
+        <!-- EN: refr (3x4 WERTY) -->
+        <layer id="refr">
+            <row keys="en-caret en-percent en-hyphen" />
+            <row keys="en-e en-t en-o" />
+            <row keys="en-s en-g en-k" />
+            <row keys="en-z en-c en-n" />
+            <row keys="to-kr to-refr-shift space bksp enter" />
+        </layer>
+
+        <!-- EN: REFR (Uppercase) -->
+        <layer id="refr-shift">
+            <row keys="en-caret en-percent en-hyphen" />
+            <row keys="en-E en-T en-O" />
+            <row keys="en-S en-G en-K" />
+            <row keys="en-Z en-C en-N" />
+            <row keys="to-kr to-refr-base space bksp enter" />
+        </layer>
+    </layers>
+</keyboard3>

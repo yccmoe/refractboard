@@ -277,7 +277,13 @@
       },
       {
         "id": "korean_dingul",
-        "label": "한국어 딩굴 (Dingul)",
+        "label": "굴절",
+        "authors": [ "RefractBoard" ],
+        "direction": "ltr"
+      },
+      {
+        "id": "english_refr",
+        "label": "refr",
         "authors": [ "RefractBoard" ],
         "direction": "ltr"
       },

@@ -1,0 +1,22 @@
+[
+  [
+    { "$": "auto_text_key", "code": 94, "label": "~^\\1" },
+    { "$": "auto_text_key", "code": 37, "label": "<%>2" },
+    { "$": "auto_text_key", "code": 45, "label": "_-=3" }
+  ],
+  [
+    { "$": "auto_text_key", "code": 101, "label": "wer4" },
+    { "$": "auto_text_key", "code": 116, "label": "ytu5" },
+    { "$": "auto_text_key", "code": 111, "label": "iop6" }
+  ],
+  [
+    { "$": "auto_text_key", "code": 115, "label": "asd7" },
+    { "$": "auto_text_key", "code": 103, "label": "fgh8" },
+    { "$": "auto_text_key", "code": 107, "label": "jkl9" }
+  ],
+  [
+    { "$": "auto_text_key", "code": 122, "label": "qzx{" },
+    { "$": "auto_text_key", "code": 99, "label": "vcb0" },
+    { "$": "auto_text_key", "code": 110, "label": "#nm}" }
+  ]
+]

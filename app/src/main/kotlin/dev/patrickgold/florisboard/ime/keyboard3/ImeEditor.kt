@@ -71,7 +71,18 @@ open class ImeEditor(
         val ic = ic.get() ?: return
         ic.batchEdit {
             ic.finishComposingText()
-            ic.commitText(text, 1)
+            if (text.length == 1 && text[0].code in 0x3131..0x3163) {
+                val prev = ic.getTextBeforeCursor(1, 0)?.toString().orEmpty()
+                val composed = moe.ycc.refractboard.core.hangul.HangulAutomata.append(prev, text[0])
+                if (prev.isNotEmpty() && composed != prev + text[0]) {
+                    ic.deleteSurroundingText(1, 0)
+                    ic.commitText(composed, 1)
+                } else {
+                    ic.commitText(text, 1)
+                }
+            } else {
+                ic.commitText(text, 1)
+            }
             if (newComposition != null) {
                 ic.setCompositionAssumingNoneSet(newComposition)
             }

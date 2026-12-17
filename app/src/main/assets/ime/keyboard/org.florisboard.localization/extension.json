@@ -89,7 +89,7 @@
       "currencySet": "org.florisboard.currencysets:dollar",
       "popupMapping": "org.florisboard.localization:en",
       "preferred": {
-        "characters": "org.florisboard.layouts:qwerty"
+        "characters": "org.florisboard.layouts:english_refr"
       }
     },
     {
