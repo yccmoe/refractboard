@@ -91,7 +91,7 @@
 
         <key id="en-tilde" output="~" />
         <key id="en-caret" output="^" flickId="flick-en-caret" />
-        <key id="en-bslash" output="\" />
+        <key id="en-bslash" output="\u{005C}" />
 
         <key id="en-lt" output="&lt;" />
         <key id="en-percent" output="%" flickId="flick-en-percent" />
