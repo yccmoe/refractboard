@@ -70,6 +70,7 @@ import org.florisboard.lib.snygg.ui.SnyggBox
 import org.k3lp.lib.text.K3String
 import org.k3lp.lib.text.K3StringOrDescriptor
 import org.k3lp.lib.text.asK3String
+import org.k3lp.model.flick.K3FlickDirection
 
 @Composable
 fun ImeKeyboardBox(
@@ -208,6 +209,11 @@ fun ImeKeyboardBox(
                         trackedMultiTapSeq?.takeIf { it.touchKey == touchKey }?.multiTapIndex ?: -1
                     }
                 }
+                val activeFlickDisplay by remember {
+                    derivedStateOf {
+                        trackedOutputPointer?.takeIf { it.downKey == touchKey }?.activeFlickKey?.display
+                    }
+                }
                 ImeKeyboardKeyBox(
                     touchKey = touchKey,
                     displayOverride = when {
@@ -217,6 +223,7 @@ fun ImeKeyboardBox(
                     isPressed = isPressed,
                     longPress = longPress,
                     multiTapIndex = multiTapIndex,
+                    activeFlickDisplay = activeFlickDisplay,
                     modifier = Modifier
                         .layout { measurable, constraints ->
                             val effConstraints = Constraints.fixed(
@@ -257,6 +264,7 @@ private fun ImeKeyboardKeyBox(
     isPressed: Boolean,
     longPress: LongPress,
     multiTapIndex: Int,
+    activeFlickDisplay: K3StringOrDescriptor?,
     inputShiftState: InputShiftState,
     modifier: Modifier = Modifier,
 ) {
@@ -312,11 +320,30 @@ private fun ImeKeyboardKeyBox(
                 display = touchKey.longPressKeyHint,
             )
         }
-        // TODO flick hints
+        for ((direction, hintDisplay) in touchKey.flickHints) {
+            val alignment = when (direction) {
+                K3FlickDirection.NORTH -> Alignment.TopCenter
+                K3FlickDirection.SOUTH -> Alignment.BottomCenter
+                K3FlickDirection.WEST -> Alignment.CenterStart
+                K3FlickDirection.EAST -> Alignment.CenterEnd
+                K3FlickDirection.NORTH_EAST -> Alignment.TopEnd
+                K3FlickDirection.NORTH_WEST -> Alignment.TopStart
+                K3FlickDirection.SOUTH_EAST -> Alignment.BottomEnd
+                K3FlickDirection.SOUTH_WEST -> Alignment.BottomStart
+            }
+            Display3(
+                elementName = FlorisImeUi.KeyHint.elementName,
+                attributes = attributes,
+                modifier = Modifier
+                    .align(alignment)
+                    .scaleToFitHorizontally(),
+                display = hintDisplay,
+            )
+        }
     }
     LongPressBox(
         longPress = longPress,
-        longPressSimpleDisplayOverride = multiTapKeys.getOrNull(multiTapIndex)?.display,
+        longPressSimpleDisplayOverride = activeFlickDisplay ?: multiTapKeys.getOrNull(multiTapIndex)?.display,
         attributes = attributes,
     )
 }

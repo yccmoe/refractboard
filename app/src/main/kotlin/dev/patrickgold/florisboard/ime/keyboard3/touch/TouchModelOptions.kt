@@ -37,7 +37,7 @@ data class TouchModelOptions(
             longPressKeyHintEnabled = true,
             longPressKeyHintPlacement = LongPressKeyHintPlacement.TOP_END,
             multiTapHighlightEnabled = true,
-            flickKeyHintEnabled = false,
+            flickKeyHintEnabled = true,
             flickKeyHintPlacement = FlickKeyHintPlacement.CARDINAL,
         )
     }

@@ -32,6 +32,7 @@ import org.k3lp.lib.text.K3StringOrDescriptor
 import org.k3lp.lib.text.asK3String
 import org.k3lp.model.K3Model
 import org.k3lp.model.flick.K3Flick
+import org.k3lp.model.flick.K3FlickDirection
 import org.k3lp.model.key.K3Key
 import org.k3lp.model.key.K3KeyId
 import org.k3lp.model.layer.K3LayerId
@@ -112,6 +113,8 @@ class TouchKey(
     val display: K3StringOrDescriptor,
     val attrs: K3Key,
     val flick: K3Flick?,
+    val flickKeys: Map<K3FlickDirection, TouchFlickKey>,
+    val flickHints: Map<K3FlickDirection, K3StringOrDescriptor>,
     val isShiftKey: Boolean,
     val isRepeatable: Boolean,
     val isSuitableForSpaceBarDisplayOverride: Boolean,
@@ -131,6 +134,11 @@ class TouchKey(
         val FnKeyId = K3KeyId("fn-key")
     }
 }
+
+class TouchFlickKey(
+    val display: K3StringOrDescriptor,
+    val data: K3Key,
+)
 
 class TouchPopupKey(
     val bounds: Rect,
@@ -247,8 +255,7 @@ private fun computeTouchKeyboard(
                 val keyWidths = mutableListOf<Float>()
                 for (key in row) {
                     val keyWidthPx = when {
-                        mayStretchKeys && key.stretch -> desiredStretchKeyWidth * key.width.toFloat()
-                            .roundToInt() / stretchWeightSum
+                        mayStretchKeys && key.stretch -> desiredStretchKeyWidth * key.width.toFloat() / stretchWeightSum
                         else -> desiredKeyWidth * key.width.toFloat()
                     }
                     keyWidths.add(keyWidthPx)
@@ -338,6 +345,36 @@ private fun computeTouchKeyboard(
                         isFnKey -> null // TODO
                         else -> key.flickId?.let { model.flicks.byFlickId[it] }
                     }
+                    val flickKeys = if (flicks != null) {
+                        buildMap {
+                            for (segment in flicks.segments) {
+                                if (segment.directions.size != 1) continue
+                                val direction = segment.directions[0]
+                                val targetKey = model.keys.byKeyId[segment.keyId] ?: continue
+                                put(
+                                    direction,
+                                    TouchFlickKey(
+                                        display = computeKeyDisplay(model, targetKey),
+                                        data = targetKey,
+                                    ),
+                                )
+                            }
+                        }
+                    } else {
+                        emptyMap()
+                    }
+                    val flickHints = if (options.flickKeyHintEnabled && flicks != null) {
+                        buildMap {
+                            for (segment in flicks.segments) {
+                                if (!options.flickKeyHintPlacement.evaluate(segment.directions)) continue
+                                val direction = segment.directions[0]
+                                val flickKey = flickKeys[direction] ?: continue
+                                put(direction, flickKey.display)
+                            }
+                        }
+                    } else {
+                        emptyMap()
+                    }
                     val attrs = if (isFnKey) options.fnKeyArrangement.simpleAction.asK3Key() else key
                     val display = computeKeyDisplay(model, attrs)
                     val touchKey = TouchKey(
@@ -346,6 +383,8 @@ private fun computeTouchKeyboard(
                         display = display,
                         attrs = attrs,
                         flick = flicks,
+                        flickKeys = flickKeys,
+                        flickHints = flickHints,
                         isShiftKey = key.isPureLayerSwitchKey() && when (layer.id) {
                             ImeLayerIds.Base -> key.layerId == ImeLayerIds.Shift || key.layerId == ImeLayerIds.Caps
                             ImeLayerIds.Shift -> key.layerId == ImeLayerIds.Base || key.layerId == ImeLayerIds.Caps
@@ -354,7 +393,8 @@ private fun computeTouchKeyboard(
                         },
                         isRepeatable = attrs.output?.isRepeatable() ?: false,
                         isSuitableForSpaceBarDisplayOverride = attrs.isSuitableForSpaceBarDisplayOverride(display),
-                        isSuitableForSimplePopup = attrs.isSuitableForSimplePopup(),
+                        isSuitableForSimplePopup = attrs.isSuitableForSimplePopup() ||
+                            (attrs.output == ImeActions.NoopSpacer && flickKeys.isNotEmpty()),
                         isSuitableForExtendedPopup = popups.isNotEmpty(),
                         extendedPopupKeys = popups,
                         longPressKeyHint = if (options.longPressKeyHintEnabled) popups.firstOrNull()?.display else null,

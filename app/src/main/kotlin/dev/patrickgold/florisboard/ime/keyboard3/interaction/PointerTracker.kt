@@ -37,9 +37,11 @@ import androidx.compose.ui.util.fastCoerceIn
 import androidx.compose.ui.util.fastFold
 import androidx.compose.ui.util.fastForEach
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
 import dev.patrickgold.florisboard.ime.keyboard3.ImeController
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.touch.InputShiftState
+import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchFlickKey
 import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchKey
 import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchKeyboard
 import dev.patrickgold.jetpref.datastore.model.collectAsState
@@ -59,7 +61,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.k3lp.model.K3Model
+import org.k3lp.model.flick.K3FlickDirection
 import org.k3lp.model.layer.K3LayerId
+import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.pow
 import kotlin.time.Duration
 
@@ -86,6 +91,7 @@ sealed interface TrackedPointer {
         override val downKey: TouchKey,
         val longPress: LongPress,
         val repeatJob: Job?,
+        val activeFlickKey: TouchFlickKey? = null,
     ) : TrackedPointer
 }
 
@@ -114,6 +120,7 @@ class PointerTracker(
     val interactionController: InteractionController,
     val showSimplePopups: Boolean,
     val peekDistanceSqMin: Float,
+    val flickDistanceSqMin: Float,
 ) {
     private val mutationGuard = Mutex()
 
@@ -299,6 +306,19 @@ class PointerTracker(
                         longPress = longPress.copy(extendedFocusedIndex = newFocusedIndex),
                     )
                 }
+            } else if (trackedPointer.downKey.flickKeys.isNotEmpty()) {
+                val delta = move.position - trackedPointer.down.position
+                val hasIntercardinal = trackedPointer.downKey.flickKeys.keys.any { it.isIntercardinal }
+                val direction = resolveFlickDirection(delta, hasIntercardinal)
+                val newFlickKey = direction?.let { trackedPointer.downKey.flickKeys[it] }
+                if (newFlickKey != null) {
+                    longPress.extendedJob?.cancel()
+                }
+                if (newFlickKey != trackedPointer.activeFlickKey) {
+                    trackedOutputPointer.value = trackedPointer.copy(
+                        activeFlickKey = newFlickKey,
+                    )
+                }
             }
         }
     }
@@ -326,11 +346,13 @@ class PointerTracker(
             trackedPointer.repeatJob?.cancel()
             imeController.updateState {
                 val output = when {
+                    trackedPointer.activeFlickKey != null -> trackedPointer.activeFlickKey.data.output
                     trackedPointer.downKey == trackedMultiTapSeq.value?.touchKey -> null
                     trackedPointer.longPress.shouldShowExtendedPopup() -> {
                         trackedPointer.longPress.extendedKeys.getOrNull(trackedPointer.longPress.extendedFocusedIndex)
                             ?.data?.output
                     }
+                    trackedPointer.downKey.attrs.output == ImeActions.NoopSpacer -> null
                     else -> trackedPointer.downKey.attrs.output
                 }
                 output?.let { emit(it) }
@@ -405,6 +427,28 @@ class PointerTracker(
         return Offset(x / size.width, y / size.height)
     }
 
+    private fun resolveFlickDirection(delta: Offset, hasIntercardinal: Boolean): K3FlickDirection? {
+        if (delta.getDistanceSquared() < flickDistanceSqMin) return null
+        if (!hasIntercardinal) {
+            return if (abs(delta.x) >= abs(delta.y)) {
+                if (delta.x >= 0f) K3FlickDirection.EAST else K3FlickDirection.WEST
+            } else {
+                if (delta.y >= 0f) K3FlickDirection.SOUTH else K3FlickDirection.NORTH
+            }
+        }
+        val angleDeg = Math.toDegrees(atan2(delta.y.toDouble(), delta.x.toDouble()))
+        return when {
+            angleDeg >= -22.5 && angleDeg < 22.5 -> K3FlickDirection.EAST
+            angleDeg >= 22.5 && angleDeg < 67.5 -> K3FlickDirection.SOUTH_EAST
+            angleDeg >= 67.5 && angleDeg < 112.5 -> K3FlickDirection.SOUTH
+            angleDeg >= 112.5 && angleDeg < 157.5 -> K3FlickDirection.SOUTH_WEST
+            angleDeg >= 157.5 || angleDeg < -157.5 -> K3FlickDirection.WEST
+            angleDeg >= -157.5 && angleDeg < -112.5 -> K3FlickDirection.NORTH_WEST
+            angleDeg >= -112.5 && angleDeg < -67.5 -> K3FlickDirection.NORTH
+            else -> K3FlickDirection.NORTH_EAST
+        }
+    }
+
     context(scope: CoroutineScope)
     private fun launchExtendedLongPressJob(
         longPressTimeout: Duration,
@@ -448,9 +492,17 @@ fun rememberPointerTracker(
     val showSimplePopups by prefs.keyboard.popupEnabled.collectAsState()
     // TODO make configurable
     val peekDistanceSqMin = with(density) { 30.dp.toPx().pow(2) }
+    val flickDistanceSqMin = with(density) { 18.dp.toPx().pow(2) }
 
     val pointerTracker = remember(touchKeyboard, showSimplePopups) {
-        PointerTracker(touchKeyboard, imeController, interactionController, showSimplePopups, peekDistanceSqMin)
+        PointerTracker(
+            touchKeyboard = touchKeyboard,
+            imeController = imeController,
+            interactionController = interactionController,
+            showSimplePopups = showSimplePopups,
+            peekDistanceSqMin = peekDistanceSqMin,
+            flickDistanceSqMin = flickDistanceSqMin,
+        )
     }
 
     return pointerTracker
