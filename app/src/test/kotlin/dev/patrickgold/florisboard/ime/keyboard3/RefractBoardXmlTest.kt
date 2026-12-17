@@ -76,8 +76,14 @@ class RefractBoardXmlTest : FunSpec({
         giyeok.flickKeys[K3FlickDirection.EAST]!!.data.output shouldBe "ㅋ".asK3String()
         giyeok.flickHints.size shouldBe 4
 
+        val nieun = baseLayer.keys.first { it.attrs.id.value == "kr-r1c2" }
+        nieun.flickKeys[K3FlickDirection.NORTH]!!.data.output shouldBe "ㄸ".asK3String()
+        nieun.flickKeys[K3FlickDirection.SOUTH]!!.data.output shouldBe "ㄷ".asK3String()
+        nieun.flickKeys[K3FlickDirection.WEST]!!.data.output shouldBe "ㅌ".asK3String()
+        nieun.flickKeys[K3FlickDirection.EAST]!!.data.output shouldBe "ㅌ".asK3String()
+
         val mieum = baseLayer.keys.first { it.attrs.id.value == "kr-r2c2" }
-        mieum.flickKeys[K3FlickDirection.SOUTH]!!.data.output shouldBe "ㅍ".asK3String()
+        mieum.flickKeys[K3FlickDirection.SOUTH]!!.data.output shouldBe "ㅂ".asK3String()
         mieum.flickKeys[K3FlickDirection.WEST]!!.data.output shouldBe "ㅍ".asK3String()
         mieum.flickKeys[K3FlickDirection.EAST]!!.data.output shouldBe "ㅍ".asK3String()
     }

@@ -66,12 +66,13 @@
         <key id="kr-k" output="ㅋ" />
         <key id="kr-dd" output="ㄸ" />
         <key id="kr-d" output="ㄷ" />
-        <key id="kr-n" output="ㄴ" />
+        <key id="kr-t" output="ㅌ" />
         <key id="kr-oe" output="ㅚ" />
         <key id="kr-wi" output="ㅟ" />
         <key id="kr-wo" output="ㅝ" />
         <key id="kr-wa" output="ㅘ" />
         <key id="kr-bb" output="ㅃ" />
+        <key id="kr-b" output="ㅂ" />
         <key id="kr-p" output="ㅍ" />
         <key id="kr-o" output="ㅗ" />
         <key id="kr-u" output="ㅜ" />
@@ -223,8 +224,8 @@
         <flick id="flick-kr-r1c2">
             <flickSegment directions="n" keyId="kr-dd" />
             <flickSegment directions="s" keyId="kr-d" />
-            <flickSegment directions="w" keyId="kr-n" />
-            <flickSegment directions="e" keyId="kr-n" />
+            <flickSegment directions="w" keyId="kr-t" />
+            <flickSegment directions="e" keyId="kr-t" />
         </flick>
         <flick id="flick-kr-r1c3">
             <flickSegment directions="n" keyId="kr-oe" />
@@ -242,7 +243,7 @@
         </flick>
         <flick id="flick-kr-r2c2">
             <flickSegment directions="n" keyId="kr-bb" />
-            <flickSegment directions="s" keyId="kr-p" />
+            <flickSegment directions="s" keyId="kr-b" />
             <flickSegment directions="w" keyId="kr-p" />
             <flickSegment directions="e" keyId="kr-p" />
         </flick>

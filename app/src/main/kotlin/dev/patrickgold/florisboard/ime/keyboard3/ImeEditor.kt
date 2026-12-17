@@ -67,26 +67,108 @@ open class ImeEditor(
         )
     }
 
+    data class HangulEditResult(
+        val deletedBefore: Int,
+        val insertedLength: Int,
+    )
+
+    data class BackspaceResult(
+        val deletedBefore: Int = 0,
+        val insertedLength: Int = 0,
+        val stillComposingHangul: Boolean = false,
+        val fallbackToKeyEvent: Boolean = false,
+    )
+
     override fun replaceSelection(text: String, newComposition: K3TextRange?) {
         val ic = ic.get() ?: return
         ic.batchEdit {
             ic.finishComposingText()
-            if (text.length == 1 && text[0].code in 0x3131..0x3163) {
-                val prev = ic.getTextBeforeCursor(1, 0)?.toString().orEmpty()
-                val composed = moe.ycc.refractboard.core.hangul.HangulAutomata.append(prev, text[0])
-                if (prev.isNotEmpty() && composed != prev + text[0]) {
-                    ic.deleteSurroundingText(1, 0)
-                    ic.commitText(composed, 1)
-                } else {
-                    ic.commitText(text, 1)
-                }
-            } else {
-                ic.commitText(text, 1)
-            }
+            ic.commitText(text, 1)
             if (newComposition != null) {
                 ic.setCompositionAssumingNoneSet(newComposition)
             }
         }
+    }
+
+    fun commitHangulJamo(jamo: Char, shouldCompose: Boolean): HangulEditResult? {
+        val ic = ic.get() ?: return null
+        var deletedBefore = 0
+        var insertedLength = 0
+        ic.batchEdit {
+            ic.finishComposingText()
+            val hasSelection = !ic.getSelectedText(0).isNullOrEmpty()
+            if (shouldCompose && !hasSelection) {
+                val prev = ic.getTextBeforeCursor(1, 0)?.toString().orEmpty()
+                val composed = moe.ycc.refractboard.core.hangul.HangulAutomata.append(prev, jamo)
+                if (prev.isNotEmpty() && composed != prev + jamo) {
+                    ic.deleteSurroundingText(1, 0)
+                    ic.commitText(composed, 1)
+                    deletedBefore = 1
+                    insertedLength = composed.length
+                } else {
+                    ic.commitText(jamo.toString(), 1)
+                    insertedLength = 1
+                }
+            } else {
+                ic.commitText(jamo.toString(), 1)
+                insertedLength = 1
+            }
+        }
+        return HangulEditResult(deletedBefore = deletedBefore, insertedLength = insertedLength)
+    }
+
+    fun performBackspace(decomposeHangul: Boolean): BackspaceResult? {
+        val ic = ic.get() ?: return null
+        var result = BackspaceResult()
+        ic.batchEdit {
+            ic.finishComposingText()
+            val selected = ic.getSelectedText(0)
+            if (!selected.isNullOrEmpty()) {
+                ic.commitText("", 1)
+                result = BackspaceResult(stillComposingHangul = false)
+                return@batchEdit
+            }
+            val prev = ic.getTextBeforeCursor(2, 0)?.toString().orEmpty()
+            if (prev.isEmpty()) {
+                result = BackspaceResult(fallbackToKeyEvent = true)
+                return@batchEdit
+            }
+            val lastChar = prev.last()
+            if (lastChar == '\n') {
+                result = BackspaceResult(fallbackToKeyEvent = true)
+                return@batchEdit
+            }
+            val isHangul = lastChar.code in 0xAC00..0xD7A3 || lastChar.code in 0x3131..0x3163
+            if (decomposeHangul && isHangul) {
+                val updated = moe.ycc.refractboard.core.hangul.HangulAutomata.backspace(lastChar.toString())
+                ic.deleteSurroundingText(1, 0)
+                if (updated.isNotEmpty()) {
+                    ic.commitText(updated, 1)
+                    result = BackspaceResult(
+                        deletedBefore = 1,
+                        insertedLength = updated.length,
+                        stillComposingHangul = true,
+                    )
+                } else {
+                    result = BackspaceResult(
+                        deletedBefore = 1,
+                        insertedLength = 0,
+                        stillComposingHangul = false,
+                    )
+                }
+            } else {
+                val deleteCount = if (Character.isLowSurrogate(lastChar) && prev.length >= 2 &&
+                    Character.isHighSurrogate(prev[prev.length - 2])
+                ) 2 else 1
+                ic.deleteSurroundingText(deleteCount, 0)
+                result = BackspaceResult(
+                    deletedBefore = deleteCount,
+                    insertedLength = 0,
+                    stillComposingHangul = false,
+                )
+            }
+        }
+        return result
     }
 
     override fun replaceText(

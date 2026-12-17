@@ -62,6 +62,8 @@ import org.k3lp.lib.text.K3Descriptor
 import org.k3lp.lib.text.K3String
 import org.k3lp.lib.text.K3StringOrDescriptor
 import org.k3lp.lib.text.asK3String
+import org.k3lp.lib.text.normalize
+import org.k3lp.lib.text.unicode.NormalizationForm
 import org.k3lp.model.K3Model
 import org.k3lp.model.layer.K3LayerId
 import org.k3lp.runtime.K3Content
@@ -93,6 +95,9 @@ class ImeController(
     private val breakIterators = BreakIterators()
     private val expectedContentQueue = ExpectedContentQueue()
     private var emitInterceptor = AtomicReference<EmitInterceptor?>(null)
+    private var isComposingHangul: Boolean = false
+    private var lastHangulSelection: K3TextRange? = null
+    private val pendingHangulSelections = ArrayDeque<K3TextRange>()
 
     val activeTouchModelOptions = combine<Any, TouchModelOptions>(
         prefs.keyboard.numberRow.asFlow(),
@@ -294,11 +299,26 @@ class ImeController(
                         }
                     )
             )
+            clearHangulComposition()
             resetContent(initialSelection, initialSurrounding)
             expectedContentQueue.clear()
         }
 
+        private fun clearHangulComposition() {
+            isComposingHangul = false
+            lastHangulSelection = null
+            pendingHangulSelections.clear()
+        }
+
         fun handleUpdateSelection(newSelection: K3TextRange) {
+            if (isComposingHangul) {
+                val matchIdx = pendingHangulSelections.indexOfFirst { it == newSelection }
+                if (matchIdx >= 0) {
+                    repeat(matchIdx + 1) { pendingHangulSelections.removeFirst() }
+                } else if (newSelection != lastHangulSelection) {
+                    clearHangulComposition()
+                }
+            }
             val content = expectedContentQueue.popUntilOrNull { it.selection == newSelection }
             if (content != null) {
                 if (content.hasSufficientCtx()) {
@@ -329,12 +349,33 @@ class ImeController(
         }
 
         override fun emitText(value: K3String) {
+            val raw = value.normalize(NormalizationForm.NFC).toText()
+            if (raw.length == 1 && raw[0].code in 0x3131..0x3163 && !state.editor.info.isRawInputEditor) {
+                val baseSelection = state.content.selection
+                val edit = state.editor.commitHangulJamo(raw[0], shouldCompose = isComposingHangul)
+                if (edit != null) {
+                    val newPos = (baseSelection.min - edit.deletedBefore + edit.insertedLength).coerceAtLeast(0)
+                    val newSelection = K3TextRange(newPos)
+                    isComposingHangul = true
+                    lastHangulSelection = newSelection
+                    pendingHangulSelections.addLast(newSelection)
+                    expectedContentQueue.clear()
+                    resetContent(newSelection, state.editor.getSurroundingText(50, 10))
+                    expectedContentQueue.push(state.content)
+                }
+                reevaluateInputShiftState()
+                return
+            }
+            clearHangulComposition()
             super.emitText(value)
             expectedContentQueue.push(state.content)
             reevaluateInputShiftState()
         }
 
         override fun emitDescriptor(descriptor: K3Descriptor) {
+            if (descriptor != ImeActions.Backspace) {
+                clearHangulComposition()
+            }
             val windowController = FlorisImeService.windowControllerOrNull()
             when (descriptor) {
                 // TODO once k3lp supports this remove
@@ -442,18 +483,33 @@ class ImeController(
         override fun emitBackspace() {
             val info = state.editor.info
             if (info.isRawInputEditor) {
+                clearHangulComposition()
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
                 return
             }
-            val textBefore = state.content.surroundingText.textBefore
-            if (textBefore.isNotEmpty() && textBefore[textBefore.length - 1] == '\n') {
-                // TODO check if there is a better solution, for now to properly support web multiline fields we
-                //  emulate KEYCODE_DEL
+            val baseSelection = state.content.selection
+            val result = state.editor.performBackspace(decomposeHangul = isComposingHangul)
+            if (result == null) {
+                clearHangulComposition()
+                return
+            }
+            if (result.fallbackToKeyEvent) {
+                clearHangulComposition()
                 state.editor.sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL)
                 expectedContentQueue.clear()
                 return
             }
-            super.emitBackspace()
+            val newPos = (baseSelection.min - result.deletedBefore + result.insertedLength).coerceAtLeast(0)
+            val newSelection = K3TextRange(newPos)
+            if (result.stillComposingHangul) {
+                isComposingHangul = true
+                lastHangulSelection = newSelection
+                pendingHangulSelections.addLast(newSelection)
+            } else {
+                clearHangulComposition()
+            }
+            expectedContentQueue.clear()
+            resetContent(newSelection, state.editor.getSurroundingText(50, 10))
             expectedContentQueue.push(state.content)
         }
 
@@ -586,6 +642,7 @@ class ImeController(
         }
 
         override fun switchTouchLayer(newTouchLayerId: K3LayerId) {
+            clearHangulComposition()
             if (newTouchLayerId.isTextLayer()) {
                 super.switchTouchLayer(state.flags.inputShiftState.correspondingLayerId)
             } else {
@@ -657,6 +714,7 @@ class ImeController(
         }
 
         fun handleFinishInputView() {
+            clearHangulComposition()
             resetContent()
             state = state.copy(editor = ImeEditor.Disconnected)
             expectedContentQueue.clear()
