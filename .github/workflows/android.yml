@@ -45,7 +45,36 @@ jobs:
       - name: Run refract-core tests & Build Debug APK
         run: ./gradlew :lib:refract-core:test assembleDebug
 
+      - name: Prepare timestamped APK
+        id: apk
+        run: |
+          TS=$(TZ='Asia/Seoul' date +'%y-%m-%d_%H-%M-%S')
+          APK_NAME="refractboard-debug(${TS}).apk"
+          APK_PATH="app/build/outputs/apk/debug/${APK_NAME}"
+          cp app/build/outputs/apk/debug/app-debug.apk "${APK_PATH}"
+          echo "name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "path=${APK_PATH}" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: refractboard-debug.apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ${{ steps.apk.outputs.name }}
+          path: ${{ steps.apk.outputs.path }}
+
+      - name: Send APK to Telegram
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APK_PATH: ${{ steps.apk.outputs.path }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram secrets not configured; skipping."
+            exit 0
+          fi
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument" \
+            -F "chat_id=${TELEGRAM_CHAT_ID}" \
+            -F "document=@${APK_PATH}" \
+            -F "caption=RefractBoard Debug (${SHORT_SHA}) — ${COMMIT_MSG}" >/dev/null
