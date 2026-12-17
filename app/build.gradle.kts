@@ -96,10 +96,20 @@ configure<ApplicationExtension> {
         compose = true
     }
 
+    signingConfigs {
+        named("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         named("debug") {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug+${getGitCommitHash(short = true).get()}"
+            signingConfig = signingConfigs.getByName("debug")
 
             isDebuggable = true
             isJniDebuggable = false
