@@ -276,6 +276,12 @@
         "modifier": "org.florisboard.layouts:jis"
       },
       {
+        "id": "korean_dingul",
+        "label": "한국어 딩굴 (Dingul)",
+        "authors": [ "RefractBoard" ],
+        "direction": "ltr"
+      },
+      {
         "id": "korean",
         "label": "South Korean standard",
         "authors": [ "patrickgold", "Hayleia" ],

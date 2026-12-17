@@ -1,4 +1,4 @@
-name: FlorisBoard CI
+name: RefractBoard CI
 
 on:
   push:
@@ -36,9 +36,9 @@ jobs:
           distribution: temurin
       - name: Set up CMake and Ninja
         uses: lukka/get-cmake@v4.0.2
-      - name: Build with Gradle
-        run: ./gradlew clean assembleDebug
+      - name: Run refract-core tests & Build Debug APK
+        run: ./gradlew :lib:refract-core:test assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: app-debug.apk
+          name: refractboard-debug.apk
           path: app/build/outputs/apk/debug/app-debug.apk

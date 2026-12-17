@@ -14,12 +14,19 @@
  * limitations under the License.
  */
 
-rootProject.name = "FlorisBoard"
+rootProject.name = "RefractBoard"
 
 pluginManagement {
     repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        maven("https://maven-central.storage-download.googleapis.com/maven2")
         gradlePluginPortal()
-        google()
         mavenCentral()
     }
 }
@@ -27,6 +34,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2")
         mavenCentral()
         // Uncomment the following if testing snapshots from Maven Central
         maven("https://central.sonatype.com/repository/maven-snapshots/")
@@ -49,4 +57,5 @@ include(":lib:android")
 include(":lib:compose")
 include(":lib:kotlin")
 include(":lib:native")
+include(":lib:refract-core")
 include(":lib:snygg")

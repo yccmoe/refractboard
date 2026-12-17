@@ -63,7 +63,7 @@ configure<ApplicationExtension> {
     }
 
     defaultConfig {
-        applicationId = "dev.patrickgold.florisboard"
+        applicationId = "moe.ycc.refractboard"
         minSdk = providers.gradleProperty("projectMinSdk").get().toInt()
         targetSdk = providers.gradleProperty("projectTargetSdk").get().toInt()
         versionCode = providers.gradleProperty("projectVersionCode").get().toInt()
@@ -105,6 +105,8 @@ configure<ApplicationExtension> {
             isJniDebuggable = false
         }
 
+        // Disabled for RefractBoard MVP
+        /*
         create("beta") {
             applicationIdSuffix = ".beta"
             versionNameSuffix = projectVersionNameSuffix
@@ -113,6 +115,7 @@ configure<ApplicationExtension> {
             isMinifyEnabled = true
             isShrinkResources = true
         }
+        */
 
         named("release") {
             versionNameSuffix = projectVersionNameSuffix
@@ -122,6 +125,8 @@ configure<ApplicationExtension> {
             isShrinkResources = true
         }
 
+        // Disabled for RefractBoard MVP
+        /*
         create("benchmark") {
             initWith(getByName("release"))
 
@@ -131,6 +136,7 @@ configure<ApplicationExtension> {
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
         }
+        */
     }
 
     lint {
@@ -217,6 +223,7 @@ dependencies {
     implementation(projects.lib.compose)
     implementation(projects.lib.kotlin)
     implementation(projects.lib.native)
+    implementation(projects.lib.refractCore)
     implementation(projects.lib.snygg)
 
     testImplementation(libs.kotest.assertions.core)
