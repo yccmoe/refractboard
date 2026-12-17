@@ -5,11 +5,9 @@
         <display keyId="hide-kb" display="⌄" />
         <display keyId="to-kr" display="한/영" />
         <display keyId="to-refr" display="한/영" />
-        <display keyId="to-refr-shift" display="@fl:icon/shift" />
-        <display keyId="to-refr-base" display="@fl:icon/shift" />
         <display keyId="kr-space" display="@fl:icon/space_bar" />
-        <display keyId="en-space" display="@fl:icon/space_bar" />
-        <display keyId="cursor-pad" display="↔" />
+        <display keyId="cursor-pad" display="사용자" />
+        <display keyId="cursor-pad-en" display="@fl:icon/shift" />
         <display keyId="kr-yvowel-center" display="·" />
     </displays>
 
@@ -20,22 +18,17 @@
         <key id="hide-kb" output="@fl:action/hide_ime_window" width="1" stretch="true" />
         <key id="to-kr" layerId="base" width="1" stretch="true" />
         <key id="to-refr" layerId="refr" width="1" stretch="true" />
-        <key id="to-refr-shift" layerId="refr-shift" width="1.2" stretch="true" />
-        <key id="to-refr-base" layerId="refr" width="1.2" stretch="true" />
 
         <key id="kr-bksp" output="@k3:action/backspace" width="1" stretch="true" />
         <key id="kr-space" output="\u{0020}" width="3" stretch="true" />
-        <key id="en-space" output="\u{0020}" width="2.4" stretch="true" />
         <key id="kr-enter" output="@k3:action/enter" width="1" stretch="true" />
 
-        <key id="cursor-pad" output="@fl:action/noop_spacer" width="1" stretch="true" flickId="flick-cursor-pad" />
+        <key id="cursor-pad" output="@fl:action/user_quick_slot" width="1" stretch="true" flickId="flick-cursor-pad" />
+        <key id="cursor-pad-en" output="@fl:action/toggle_refr_shift" width="1" stretch="true" flickId="flick-cursor-pad" />
         <key id="arrow-left" output="@fl:action/arrow_left" />
         <key id="arrow-right" output="@fl:action/arrow_right" />
         <key id="arrow-up" output="@fl:action/arrow_up" />
         <key id="arrow-down" output="@fl:action/arrow_down" />
-
-        <key id="bksp" output="@k3:action/backspace" width="1.4" stretch="true" />
-        <key id="enter" output="@k3:action/enter" width="1.6" stretch="true" />
 
         <!-- ==================== KR: 굴절 (5x7 Dingul) Primary Keys ==================== -->
         <!-- Row 1: [ㄱ(2)] [ㄴ(2)] [ㅢ(2)] [Backspace(1)] -->
@@ -116,15 +109,15 @@
         <key id="en-0" output="0" />
 
         <key id="en-tilde" output="~" />
-        <key id="en-caret" output="^" stretch="true" flickId="flick-en-caret" />
+        <key id="en-caret" output="^" width="2" stretch="true" flickId="flick-en-caret" />
         <key id="en-bslash" output="\u{005C}" />
 
         <key id="en-lt" output="&lt;" />
-        <key id="en-percent" output="%" stretch="true" flickId="flick-en-percent" />
+        <key id="en-percent" output="%" width="2" stretch="true" flickId="flick-en-percent" />
         <key id="en-gt" output="&gt;" />
 
         <key id="en-under" output="_" />
-        <key id="en-hyphen" output="-" stretch="true" flickId="flick-en-hyphen" />
+        <key id="en-hyphen" output="-" width="2" stretch="true" flickId="flick-en-hyphen" />
         <key id="en-eq" output="=" />
 
         <key id="en-lbrace" output="{" />
@@ -133,74 +126,74 @@
 
         <!-- Lowercase letters -->
         <key id="en-w" output="w" />
-        <key id="en-e" output="e" stretch="true" flickId="flick-en-e" />
+        <key id="en-e" output="e" width="2" stretch="true" flickId="flick-en-e" />
         <key id="en-r" output="r" />
 
         <key id="en-y" output="y" />
-        <key id="en-t" output="t" stretch="true" flickId="flick-en-t" />
+        <key id="en-t" output="t" width="2" stretch="true" flickId="flick-en-t" />
         <key id="en-u" output="u" />
 
         <key id="en-i" output="i" />
-        <key id="en-o" output="o" stretch="true" flickId="flick-en-o" />
+        <key id="en-o" output="o" width="2" stretch="true" flickId="flick-en-o" />
         <key id="en-p" output="p" />
 
         <key id="en-a" output="a" />
-        <key id="en-s" output="s" stretch="true" flickId="flick-en-s" />
+        <key id="en-s" output="s" width="2" stretch="true" flickId="flick-en-s" />
         <key id="en-d" output="d" />
 
         <key id="en-f" output="f" />
-        <key id="en-g" output="g" stretch="true" flickId="flick-en-g" />
+        <key id="en-g" output="g" width="2" stretch="true" flickId="flick-en-g" />
         <key id="en-h" output="h" />
 
         <key id="en-j" output="j" />
-        <key id="en-k" output="k" stretch="true" flickId="flick-en-k" />
+        <key id="en-k" output="k" width="2" stretch="true" flickId="flick-en-k" />
         <key id="en-l" output="l" />
 
         <key id="en-q" output="q" />
-        <key id="en-z" output="z" stretch="true" flickId="flick-en-z" />
+        <key id="en-z" output="z" width="2" stretch="true" flickId="flick-en-z" />
         <key id="en-x" output="x" />
 
         <key id="en-v" output="v" />
-        <key id="en-c" output="c" stretch="true" flickId="flick-en-c" />
+        <key id="en-c" output="c" width="2" stretch="true" flickId="flick-en-c" />
         <key id="en-b" output="b" />
 
-        <key id="en-n" output="n" stretch="true" flickId="flick-en-n" />
+        <key id="en-n" output="n" width="2" stretch="true" flickId="flick-en-n" />
         <key id="en-m" output="m" />
 
         <!-- Uppercase letters -->
         <key id="en-W" output="W" />
-        <key id="en-E" output="E" stretch="true" flickId="flick-en-E" />
+        <key id="en-E" output="E" width="2" stretch="true" flickId="flick-en-E" />
         <key id="en-R" output="R" />
 
         <key id="en-Y" output="Y" />
-        <key id="en-T" output="T" stretch="true" flickId="flick-en-T" />
+        <key id="en-T" output="T" width="2" stretch="true" flickId="flick-en-T" />
         <key id="en-U" output="U" />
 
         <key id="en-I" output="I" />
-        <key id="en-O" output="O" stretch="true" flickId="flick-en-O" />
+        <key id="en-O" output="O" width="2" stretch="true" flickId="flick-en-O" />
         <key id="en-P" output="P" />
 
         <key id="en-A" output="A" />
-        <key id="en-S" output="S" stretch="true" flickId="flick-en-S" />
+        <key id="en-S" output="S" width="2" stretch="true" flickId="flick-en-S" />
         <key id="en-D" output="D" />
 
         <key id="en-F" output="F" />
-        <key id="en-G" output="G" stretch="true" flickId="flick-en-G" />
+        <key id="en-G" output="G" width="2" stretch="true" flickId="flick-en-G" />
         <key id="en-H" output="H" />
 
         <key id="en-J" output="J" />
-        <key id="en-K" output="K" stretch="true" flickId="flick-en-K" />
+        <key id="en-K" output="K" width="2" stretch="true" flickId="flick-en-K" />
         <key id="en-L" output="L" />
 
         <key id="en-Q" output="Q" />
-        <key id="en-Z" output="Z" stretch="true" flickId="flick-en-Z" />
+        <key id="en-Z" output="Z" width="2" stretch="true" flickId="flick-en-Z" />
         <key id="en-X" output="X" />
 
         <key id="en-V" output="V" />
-        <key id="en-C" output="C" stretch="true" flickId="flick-en-C" />
+        <key id="en-C" output="C" width="2" stretch="true" flickId="flick-en-C" />
         <key id="en-B" output="B" />
 
-        <key id="en-N" output="N" stretch="true" flickId="flick-en-N" />
+        <key id="en-N" output="N" width="2" stretch="true" flickId="flick-en-N" />
         <key id="en-M" output="M" />
     </keys>
 
@@ -431,22 +424,22 @@
             <row keys="hide-kb to-refr kr-space cursor-pad kr-enter" />
         </layer>
 
-        <!-- EN: refr (3x4 WERTY) -->
+        <!-- EN: refr (5x7 WERTY, unified right column & bottom row with KR) -->
         <layer id="refr">
-            <row keys="en-caret en-percent en-hyphen" />
-            <row keys="en-e en-t en-o" />
-            <row keys="en-s en-g en-k" />
-            <row keys="en-z en-c en-n" />
-            <row keys="hide-kb to-kr to-refr-shift en-space bksp enter" />
+            <row keys="en-caret en-percent en-hyphen kr-bksp" />
+            <row keys="en-e en-t en-o kr-r2c4" />
+            <row keys="en-s en-g en-k kr-r3c4" />
+            <row keys="en-z en-c en-n kr-r4c4" />
+            <row keys="hide-kb to-kr kr-space cursor-pad-en kr-enter" />
         </layer>
 
-        <!-- EN: REFR (Uppercase) -->
+        <!-- EN: REFR (Uppercase, unified right column & bottom row with KR) -->
         <layer id="refr-shift">
-            <row keys="en-caret en-percent en-hyphen" />
-            <row keys="en-E en-T en-O" />
-            <row keys="en-S en-G en-K" />
-            <row keys="en-Z en-C en-N" />
-            <row keys="hide-kb to-kr to-refr-base en-space bksp enter" />
+            <row keys="en-caret en-percent en-hyphen kr-bksp" />
+            <row keys="en-E en-T en-O kr-r2c4" />
+            <row keys="en-S en-G en-K kr-r3c4" />
+            <row keys="en-Z en-C en-N kr-r4c4" />
+            <row keys="hide-kb to-kr kr-space cursor-pad-en kr-enter" />
         </layer>
     </layers>
 </keyboard3>

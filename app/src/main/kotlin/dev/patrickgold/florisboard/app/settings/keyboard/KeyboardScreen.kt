@@ -79,14 +79,51 @@ fun KeyboardScreen() {
     val prefs by FlorisPreferenceStore
     val interactionController = LocalInteractionController.current
     val navController = LocalNavController.current
+    val coroutineScope = androidx.compose.runtime.rememberCoroutineScope()
 
     val systemTimingOptions by interactionController.activeSystemTimingOptions.collectAsState()
+    val userQuickSlotText by prefs.keyboard.userQuickSlotText.collectAsState()
+    var showQuickSlotDialog by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var quickSlotDraft by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+
+    if (showQuickSlotDialog) {
+        JetPrefAlertDialog(
+            title = "사용자 퀵슬롯 (한글 ↔ 버튼 탭)",
+            confirmLabel = "저장",
+            dismissLabel = "취소",
+            onConfirm = {
+                coroutineScope.launch {
+                    prefs.keyboard.userQuickSlotText.set(quickSlotDraft)
+                }
+                showQuickSlotDialog = false
+            },
+            onDismiss = { showQuickSlotDialog = false },
+        ) {
+            androidx.compose.material3.OutlinedTextField(
+                value = quickSlotDraft,
+                onValueChange = { quickSlotDraft = it },
+                placeholder = { androidx.compose.material3.Text("예: 이메일, 자주 쓰는 문구 등") },
+                singleLine = true,
+            )
+        }
+    }
 
     FlorisScreenNg(
         title = stringRes(R.string.settings__keyboard__title),
         previewFieldVisible = true,
     ) { contentPadding ->
         ScrollableScreenColumn(contentPadding) {
+            SegmentedListColumn {
+                Preference(
+                    shapes = ListItemDefaults.segmentedShapes(0, 1),
+                    title = "사용자 퀵슬롯 (한글 ↔ 탭)",
+                    summary = userQuickSlotText.ifEmpty { "비어 있음 (탭하여 입력할 텍스트 설정)" },
+                    onClick = {
+                        quickSlotDraft = userQuickSlotText
+                        showQuickSlotDialog = true
+                    },
+                )
+            }
             SegmentedListColumn {
                 val count = 7
                 SwitchPreference(

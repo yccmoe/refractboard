@@ -514,6 +514,11 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "keyboard__flick_key_hint_placement",
             default = TouchModelOptions.Default.flickKeyHintPlacement,
         )
+
+        val userQuickSlotText = string(
+            key = "keyboard__user_quick_slot_text",
+            default = "",
+        )
     }
 
     val localization = Localization()

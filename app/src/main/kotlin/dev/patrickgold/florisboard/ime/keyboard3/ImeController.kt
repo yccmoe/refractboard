@@ -475,6 +475,20 @@ class ImeController(
                 ImeActions.CompactLayoutToLeft -> windowController?.actions?.compactLayoutToLeft()
                 ImeActions.CompactLayoutToRight -> windowController?.actions?.compactLayoutToRight()
                 ImeActions.ExternalVoiceInput -> FlorisImeService.switchToVoiceInputMethod()
+                ImeActions.UserQuickSlot -> {
+                    val text = prefs.keyboard.userQuickSlotText.get()
+                    if (text.isNotEmpty()) {
+                        emitText(text.asK3String())
+                    }
+                }
+                ImeActions.ToggleRefrShift -> {
+                    val targetLayer = if (state.touchLayerId == K3LayerId("refr-shift")) {
+                        K3LayerId("refr")
+                    } else {
+                        K3LayerId("refr-shift")
+                    }
+                    switchTouchLayer(targetLayer)
+                }
                 else -> super.emitDescriptor(descriptor)
             }
             reevaluateInputShiftState()

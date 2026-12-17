@@ -76,6 +76,9 @@ object ImeActions {
     val NoopDragMarker = flAction("noop_drag_marker")
     val NoopSpacer = flAction("noop_spacer")
 
+    val UserQuickSlot = flAction("user_quick_slot")
+    val ToggleRefrShift = flAction("toggle_refr_shift")
+
     /**
      * All actions that are capable to be shown on the fn-key and/or its secondary actions.
      *
